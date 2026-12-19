@@ -32,7 +32,7 @@ export function createApp() {
   });
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT || 3000);
   createApp().listen(port, '127.0.0.1', () => console.log(`Signal is running at http://127.0.0.1:${port}`));
 }
