@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal · Service overview</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand"><img src="mark.svg" alt="" width="32" height="32" />Signal</a>
+        <nav aria-label="Dashboard">
+          <a href="#overview"><i data-icon="layout-dashboard"></i>Overview</a>
+          <a href="#records"><i data-icon="table-2"></i>Daily records</a>
+          <a href="#quality"
+            ><i data-icon="database"></i>Data quality <span class="count" id="issue-count"></span
+          ></a>
+        </nav>
+        <button id="export" disabled><i data-icon="download"></i>Export CSV</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="status" role="status">Loading usage data…</p>
+      <div id="dashboard" hidden>
+        <div class="heading">
+          <h1>Service overview</h1>
+          <div id="filters">
+            <label class="control">
+              <i data-icon="layers"></i>
+              <select aria-label="Service" id="service"></select>
+              <i data-icon="chevron-down"></i>
+            </label>
+            <button id="range">
+              <i data-icon="calendar-days"></i><span></span><i data-icon="chevron-down"></i>
+            </button>
+          </div>
+        </div>
+        <section id="overview" aria-label="Summary">
+          <div id="metrics"></div>
+          <div class="analysis">
+            <section class="panel trends">
+              <div class="section-title">
+                <h2>Daily trends</h2>
+                <div id="switch" role="group" aria-label="Chart metric">
+                  <button data-metric="rate">Error rate</button>
+                  <button data-metric="requests">Requests</button>
+                  <button data-metric="cost">Cost</button>
+                </div>
+              </div>
+              <div
+                id="chart"
+                tabindex="0"
+                role="group"
+                aria-label="Daily values. Use arrow keys to inspect dates."
+              >
+                <div id="plot"></div>
+                <div id="cursor" hidden></div>
+                <div id="tip" role="status" hidden></div>
+              </div>
+            </section>
+            <aside class="panel" id="insight" aria-live="polite"></aside>
+          </div>
+        </section>
+        <section class="panel" id="details">
+          <div class="section-title">
+            <h2><span id="table-title"></span> <span class="count" id="row-count"></span></h2>
+            <label class="control find"
+              ><i data-icon="search"></i>
+              <input type="search" id="find" aria-label="Search services" placeholder="Search services…" />
+            </label>
+          </div>
+          <div class="mobile-sort">
+            <label
+              >Sort by
+              <select id="mobile-sort"></select
+            ></label>
+            <button class="plain" id="direction"></button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="pager" hidden></div>
+          <p id="footnote"></p>
+        </section>
+        <section id="quality" hidden></section>
+      </div>
+    </main>
+    <dialog id="dates">
+      <form>
+        <div class="section-title">
+          <h2>Date range</h2>
+          <button type="button" class="plain" aria-label="Close" id="close"><i data-icon="x"></i></button>
+        </div>
+        <div id="presets">
+          <button type="button" data-days="7">Last 7 days</button>
+          <button type="button" data-days="14">Last 14 days</button>
+          <button type="button" data-days="0">Full range</button>
+        </div>
+        <div class="dates">
+          <label>From<input id="from" type="date" required /></label>
+          <label>Through<input id="through" type="date" required /></label>
+        </div>
+        <p id="limits"></p>
+        <button class="dark" type="submit">Apply dates</button>
+      </form>
+    </dialog>
+  </body>
+</html>

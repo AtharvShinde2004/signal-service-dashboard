@@ -1,0 +1,11 @@
+{
+  "name": "signal-service-dashboard",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "build": "node build.js"
+  }
+}
